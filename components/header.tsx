@@ -3,12 +3,6 @@
 export default function Header() {
   return (
     <>
-      <div
-        className="relative z-20 h-3 bg-repeat-x"
-        style={{
-          backgroundImage: "repeating-linear-gradient(45deg, #FFD700 0, #FFD700 10px, #000 10px, #000 20px)",
-        }}
-      ></div>
 
       <header className="relative z-20 bg-black/80 backdrop-blur-sm py-4 md:py-6">
         <div className="max-w-7xl mx-auto px-4 md:px-6">

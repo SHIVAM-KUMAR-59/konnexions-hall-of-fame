@@ -14,19 +14,19 @@ interface Student {
 }
 
 const students: Student[] = [
-  { id: 1, name: "Alex Johnson", rollNumber: "2024001", image: "/male-student-avatar-brunette.jpg", rank: 1 },
-  { id: 2, name: "Sarah Williams", rollNumber: "2024002", image: "/female-student-avatar-blonde.jpg", rank: 2 },
-  { id: 3, name: "Mike Chen", rollNumber: "2024003", image: "/female-student-avatar-redhead.jpg", rank: 3 },
-  { id: 4, name: "Emma Davis", rollNumber: "2024004", image: "/female-student-avatar-blonde.jpg", rank: 4 },
-  { id: 5, name: "James Brown", rollNumber: "2024005", image: "/male-student-avatar-brunette.jpg", rank: 5 },
-  { id: 6, name: "Lisa Anderson", rollNumber: "2024006", image: "/female-student-avatar-redhead.jpg", rank: 6 },
+  { id: 1, name: "Alex Johnson", rollNumber: "2024001", image: "/placeholder.png", rank: 1 },
+  { id: 2, name: "Sarah Williams", rollNumber: "2024002", image: "/placeholder.png", rank: 2 },
+  { id: 3, name: "Mike Chen", rollNumber: "2024003", image: "/placeholder.png", rank: 3 },
+  { id: 4, name: "Emma Davis", rollNumber: "2024004", image: "/placeholder.png", rank: 4 },
+  { id: 5, name: "James Brown", rollNumber: "2024005", image: "/placeholder.png", rank: 5 },
+  { id: 6, name: "Lisa Anderson", rollNumber: "2024006", image: "/placeholder.png", rank: 6 },
 ]
 
 function HallOfFameContent() {
-  const [hoveredId, setHoveredId] = useState<number | null>(null)
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true)
   }, [])
 
@@ -37,7 +37,14 @@ function HallOfFameContent() {
       <div className="max-w-7xl mx-auto">
         {/* Title Section with GTA styling */}
         <div className="text-center mb-12 md:mb-20">
+          
           <div className="inline-block relative">
+            <div
+              className="relative z-20 h-1 bg-repeat-x opacity-30 ml-5 mb-5"
+              style={{
+                backgroundImage: "repeating-linear-gradient(45deg, #FFD700 0, #FFD700 10px, #000 10px, #000 20px)",
+              }}
+            ></div>
             <h1
               className="text-5xl md:text-7xl font-black tracking-tighter animate-neon-flicker"
               style={{
@@ -67,14 +74,12 @@ function HallOfFameContent() {
           {students.map((student, index) => (
             <div
               key={student.id}
-              onMouseEnter={() => setHoveredId(student.id)}
-              onMouseLeave={() => setHoveredId(null)}
               style={{
                 animationDelay: `${index * 100}ms`,
               }}
               className="animate-slide-in"
             >
-              <HallOfFameCard student={student} isHovered={hoveredId === student.id} />
+              <HallOfFameCard student={student} />
             </div>
           ))}
         </div>
